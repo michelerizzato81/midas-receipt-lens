@@ -1,0 +1,32 @@
+{
+  "mode": "synthetic",
+  "browser": "Chrome headless with exact CDP viewport on macOS",
+  "viewports": [
+    [
+      1100,
+      1300
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "scenarios_verified_each_viewport": 5,
+  "live_mode_disabled": true,
+  "no_horizontal_overflow": true,
+  "external_data_requests_by_app": 0,
+  "screenshots": [
+    {
+      "file": "screenshots/desktop-verified.png",
+      "width": 1100,
+      "height": 1300,
+      "sha256": "59d69af6142787f7ca74d39570a937d074ef41cde2ee1d7c2a901d41df6f9f9c"
+    },
+    {
+      "file": "screenshots/mobile-verified.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "a79f37928d29e2022a0ba0ea95465221900fd1dd3953b84720383838654e668f"
+    }
+  ]
+}

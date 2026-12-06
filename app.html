@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MIDAS Receipt Lens</title><link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script></head>
+<body><main>
+<header><span class="kicker">MIDAS / CONSUMER APPS</span><h1>Receipt Lens <span class="version">v0.2</span></h1><p class="lead">Understand what a Solana transfer shows, without connecting a wallet or sending money.</p></header>
+<div id="mode-note" class="notice" role="status">Loading local application settings.</div>
+<nav class="switch" aria-label="Inspection mode"><button type="button" id="demo-mode" aria-pressed="true">Try a demo</button><button type="button" id="live-mode" aria-pressed="false" disabled>Inspect a public transfer</button></nav>
+<section id="demo-panel" class="panel"><h2>Explore a sample receipt</h2><label for="scenario">Scenario</label><select id="scenario"></select><button class="primary" id="demo-check" type="button">Inspect example</button></section>
+<section id="live-panel" class="panel" hidden><h2>Enter the expected details</h2><p class="small">Only use a public signature. For USDC, enter the exact recipient token account, not its wallet owner.</p>
+<form id="live-form" autocomplete="off">
+<label for="network">Network</label><select id="network" name="network"><option value="mainnet">Mainnet (real public network)</option><option value="devnet">Devnet (no monetary value)</option></select>
+<label for="signature">Public transaction signature</label><input id="signature" name="signature" type="text" maxlength="90" spellcheck="false" required placeholder="Public signature, not a private key">
+<label for="destination">Expected recipient account</label><input id="destination" name="destination" type="text" maxlength="44" spellcheck="false" required placeholder="Exact public recipient address">
+<div class="field-grid"><div><label for="asset">Asset</label><select id="asset" name="asset"><option>SOL</option><option>USDC</option></select></div><div><label for="amount">Expected amount</label><input id="amount" name="amount" type="text" inputmode="decimal" maxlength="30" placeholder="0.5" required></div></div>
+<label class="consent"><input type="checkbox" id="consent" required> I authorize a single lookup of this public transaction using Solana RPC and, if configured, CoinGecko. No payment will be sent.</label>
+<button class="primary" type="submit" id="live-check">Inspect transfer</button></form></section>
+<div id="error" class="notice error" role="alert" hidden></div>
+<section id="result" class="panel" aria-live="polite" hidden></section>
+<section class="panel limitations"><h2>Important limits</h2><p>A match is <strong>not an invoice settlement confirmation</strong>. A receipt can be reused. Complex transactions and unsupported token programs are intentionally excluded. Do not release goods based on this prototype. EUR is an indicative current value, never a historical exchange rate.</p><p class="small">Public sources: <a href="https://solana.com/developers/docs/rpc/http/gettransaction">Solana finalized RPC</a> · <a href="https://www.coingecko.com/en/api">Data provided by CoinGecko</a> when a live quote is available.</p></section>
+<footer>No wallet connection. No account credentials in the browser. No locally stored receipt history.</footer>
+</main></body></html>

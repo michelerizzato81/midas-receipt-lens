@@ -1,0 +1,11 @@
+{
+  "file": "video/MIDAS_Receipt_Lens_Demo.mp4",
+  "duration_seconds": 56,
+  "video_codec": "h264",
+  "width": 1600,
+  "height": 900,
+  "mode": "synthetic scenarios captured from working local browser application; no live receipt or quote claims",
+  "sha256": "c1dea11381a76d08dc2097a9c66a67e560004fae56a878fe9dcd5e8b847f53d3",
+  "decoded_without_error": true,
+  "public_url": null
+}

@@ -1,5 +1,5 @@
 # MIDAS | Receipt Lens
-**Local release candidate v0.2 — 6 December 2026**
+**Public release candidate v0.2 — 6 December 2026**
 
 Receipt Lens is a consumer-facing, read-only inspector for supported public Solana transfers. Given a public transaction signature, an explicitly expected recipient account and amount, it compares the transfer instruction with successful finalized execution and net balance changes. It may attach a fresh indicative current EUR valuation from CoinGecko. It is designed to explain a receipt, **not** to certify invoice settlement or authorize merchant fulfillment.
 
@@ -41,11 +41,11 @@ The application enforces one inspection at a time, at most six requests per minu
 
 The CLI supports a separately selected devnet network (testnet tokens have no monetary value). An explicit --public-diagnostic CLI option is designed for one public-keyless price request after observing a supported mainnet transfer, without automatic retries or recurring polling. Availability and permitted use depend on the provider. It does not substitute for an authenticated live integration check. No real external call succeeded or was recorded for Receipt Lens v0.2.
 
-## CoinGecko integration
+## How CoinGecko API is used
 
 SOL /simple/price or canonical USDC /simple/token_price/solana supplies EUR and the last-updated timestamp. Quotes are accepted only when present, positive, finite and sufficiently fresh. USDC is priced by its canonical Solana mint, never assumed equal to a euro or dollar. The value is **current indicative EUR**, not historical transaction value or executable conversion. CoinGecko is attributed in the report. Synthetic examples contain no market data. Keep real market data private unless redistribution is permitted by your applicable licence.
 
-## Solana integration
+## How Solana is used
 
 getTransaction with finalized commitment and jsonParsed encoding. Only one direct top-level native SOL System Program transfer, or a classic SPL transferChecked of canonical Solana USDC, is supported. A positive match requires successful execution, the matching transaction signature, appropriate account metadata, the exact destination and amount, and matching recipient and sender balance deltas. Unsupported or incomplete data fails closed. Missing transaction evidence is not proof of failure. No inferred inner transfers or complex swap settlement.
 
@@ -64,7 +64,7 @@ Sources:
 - Live Solana transaction and live CoinGecko price tests for this project remain unverified. Network adapters are implemented and covered by synthetic tests; do not describe the mock tests as live verification.
 - No proof of invoice settlement, payer identity, ownership, spending authority or prevention of receipt reuse. A real merchant checkout additionally requires unique invoice reference validation, anti-replay controls, a trusted backend, and reconciliation. Do not release goods based on this prototype.
 - No historical EUR valuation, complex swaps or inner transfers, Token-2022, wrapped SOL, noncanonical USDC, or automated payments.
-- Public candidate; not yet submitted to the contest. No claim of contest acceptance or financial gain.
+- Submitted to the Long Tail Consumer Apps track on 6 December 2026. Live external API verification remains outstanding, as disclosed in the submission. Receipt of the entry does not establish eligibility, selection or a prize.
 
 ## Demonstration video
 

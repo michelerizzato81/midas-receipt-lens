@@ -8,7 +8,7 @@
   "app.js": "c8425839092f5c5f9900ed2321472cde7ceef91eaa80abd97b0253eebe9242e0",
   "browser_test.mjs": "a76a523067c46a052048ed3599248e69c57f9dcb48c17a5019678ebd4469040e",
   "render_demo.py": "00083e706bb0a2ba461196f170bf0f560e92c5cdc358c937410d5f4fab3a3234",
-  "README.md": "e8c7b26b071fdc5b7a595a83f52a57810a05456d81351928c93ee8541702c214",
+  "README.md": "946b11d8dcea206a55ee643019eb423eb4698af088d84f8fc6e8884325925daf",
   "demo.json": "1da63b76ef53759fd8572f2a769c81e1d8df258586558c8ec5847ce9fbed201a",
   "docs/index.html": "f0850aacdee8386f9cbb42f9ca8080e6697834deaa20f0ee4c305cc8fa55109d",
   ".gitignore": "5eb02d78d4f0728b78cf41678e68ee637bc6faf53ae02fa13ce85b956309814d",
@@ -19,7 +19,7 @@
   "screenshots/scenario-1.png": "261ef12871a0f745007e77d03c6f0be3b35070a35c2e2b8458c15770c9ad0d27",
   "screenshots/scenario-2.png": "c4e18f1ceb86556aff269dcde247e8ef9fbef5a1be5ffcfdb69a4ef32f7eaf07",
   "screenshots/scenario-4.png": "89e5572072fc1c44f12863c77f620c43770cb46d1011e1e8443faafd69fce522",
-  "VIDEO_TEST_SUMMARY.json": "d0eb20d8586eeba70641e98706c86ef3f00a72863435f1f6260eb6738e3a5413",
+  "VIDEO_TEST_SUMMARY.json": "dbfc356a19891928995fec7eb1f65cda38f4ed6c6bc710a455fbfa6ccd4e7863",
   "video/render_frames.py": "9922826e975356465e460ba1536f0aa47bf80fd94d7d74c0617b6c2f0c5ea416",
   "video/MIDAS_Receipt_Lens_Demo.mp4": "c1dea11381a76d08dc2097a9c66a67e560004fae56a878fe9dcd5e8b847f53d3"
 }

@@ -5,6 +5,12 @@ Receipt Lens is a consumer-facing, read-only inspector for supported public Sola
 
 A distinct Long Tail Consumer Apps project, independent of MIDAS Solana Observatory and Treasury Sentinel. AI-assisted implementation, built during the hackathon.
 
+## Public demonstration
+
+- [Interactive synthetic demo](https://michelerizzato81.github.io/midas-receipt-lens/docs/)
+- [56-second video on X](https://x.com/michelerizzato_/status/2129664710404706417)
+- [Direct MP4](https://michelerizzato81.github.io/midas-receipt-lens/video/MIDAS_Receipt_Lens_Demo.mp4)
+
 ## Try the offline demo
 
 Python 3.9+ standard library:
@@ -58,11 +64,11 @@ Sources:
 - Live Solana transaction and live CoinGecko price tests for this project remain unverified. Network adapters are implemented and covered by synthetic tests; do not describe the mock tests as live verification.
 - No proof of invoice settlement, payer identity, ownership, spending authority or prevention of receipt reuse. A real merchant checkout additionally requires unique invoice reference validation, anti-replay controls, a trusted backend, and reconciliation. Do not release goods based on this prototype.
 - No historical EUR valuation, complex swaps or inner transfers, Token-2022, wrapped SOL, noncanonical USDC, or automated payments.
-- Local candidate only, not publicly hosted or submitted. No claim of contest acceptance or financial gain.
+- Public candidate; not yet submitted to the contest. No claim of contest acceptance or financial gain.
 
 ## Demonstration video
 
-A 56-second captioned MP4 is included at video/MIDAS_Receipt_Lens_Demo.mp4. It was generated from screenshots of the working application in Chrome, with all examples explicitly identified as synthetic. The video was decoded without errors and has not yet been published on a contest-approved video platform. See VIDEO_TEST_SUMMARY.json.
+A 56-second captioned MP4 is included at video/MIDAS_Receipt_Lens_Demo.mp4. It was generated from screenshots of the working application in Chrome, with all examples explicitly identified as synthetic. The video was decoded without errors and is now published on X; see the public demonstration links. See VIDEO_TEST_SUMMARY.json.
 
 ## Browser screenshots
 

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "scope": "Bounded Mainnet sample, supported legacy/v0 transaction, unmodified published receipt engine and authenticated private CoinGecko gateway",
+  "passed": true,
+  "finalized_slot": 478621691,
+  "transaction_match": true,
+  "amount_mismatch_rejected": true,
+  "recipient_mismatch_rejected": true,
+  "current_indicative_eur_valuation_valid": true,
+  "authenticated_pro_quote": true,
+  "quote_timestamp": 1796659682,
+  "sample_derived_expectation": true,
+  "engine_matches_tested_source": true,
+  "engine_sha256": "63ea90492fb6de5361e7e6d618a94d43b0e1e8a91e23273935e0292233461ef8",
+  "provider_plan_independently_verified": false,
+  "block_sampling_max_transaction_version": 1,
+  "receipt_engine_supported_versions": [
+    "legacy",
+    0
+  ],
+  "gateway_stopped": true,
+  "submission_modified": false,
+  "limitations": "Sample expectations are derived from public transaction instructions for compatibility testing, not from an independent invoice. No transaction, payment or merchant settlement is certified. No raw transaction identifier, wallet address, balance or price is published."
+}

@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-07T19:14:54.302600+00:00",
+  "scope": "exact review_mainnet.py adapter, previously reviewed public Mainnet block, no invoice settlement",
+  "completed": true,
+  "max_new_provider_calls": 1,
+  "plan_independently_verified": false,
+  "mode": "live",
+  "network": "mainnet",
+  "finalized_slot": 478621691,
+  "fixture_slot": null,
+  "block_transactions": 694,
+  "supported_candidates_examined": 4,
+  "direct_transfer_matched": true,
+  "wrong_amount_rejected": true,
+  "wrong_recipient_rejected": true,
+  "quote_validated": true,
+  "quote_timestamp": 1796670891,
+  "sample_derived_expectation": true,
+  "independent_invoice_verified": false,
+  "valuation_scope": "current indicative EUR, not historical or executable price",
+  "rpc_calls": [
+    {
+      "method": "getBlock",
+      "http": 200
+    },
+    {
+      "method": "getTransaction",
+      "http": 200
+    }
+  ],
+  "quote_requests": 1,
+  "provider_access": "authorized_gateway",
+  "data_attribution": "Data by CoinGecko API",
+  "transactions_created_or_signed": false,
+  "passed": true,
+  "gateway_stopped": true,
+  "socket_removed": true,
+  "new_provider_calls": 1,
+  "finished_utc": "2026-12-07T19:14:59.400903+00:00"
+}

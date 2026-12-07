@@ -1,0 +1,31 @@
+{
+  "mode": "synthetic",
+  "network": "synthetic fixture only",
+  "finalized_slot": null,
+  "fixture_slot": 100,
+  "block_transactions": 2,
+  "supported_candidates_examined": 1,
+  "direct_transfer_matched": true,
+  "wrong_amount_rejected": true,
+  "wrong_recipient_rejected": true,
+  "quote_validated": true,
+  "quote_timestamp": null,
+  "sample_derived_expectation": true,
+  "independent_invoice_verified": false,
+  "valuation_scope": "current indicative EUR, not historical or executable price",
+  "rpc_calls": [
+    {
+      "method": "getBlock",
+      "http": null
+    },
+    {
+      "method": "getTransaction",
+      "http": null
+    }
+  ],
+  "quote_requests": 1,
+  "provider_access": "synthetic",
+  "data_attribution": "Synthetic fixtures only",
+  "transactions_created_or_signed": false,
+  "passed": true
+}

@@ -91,3 +91,37 @@ The existing receipt engine validated a documented finalized Devnet direct nativ
 ## Combined Mainnet integration — 7 December 2026
 
 The unmodified receipt engine validated a supported direct native SOL transfer sampled from finalized slot 478621691, rejected mismatched amount and recipient, and calculated a current indicative EUR valuation using a fresh authenticated CoinGecko quote from the private shared gateway. The block sampler now permits RPC version 1 for sampling only, while the actual inspected transaction and receipt engine remain restricted to legacy/v0. The expected receipt details were derived from the sampled public instructions to check adapter compatibility; they were not an independent invoice. See MAINNET_COMBINED_TEST_20261207.json. No historical EUR value, merchant settlement or subscription-tier verification is claimed. No market data values, private addresses or credentials are published. The existing contest entry has not been edited or duplicated.
+
+
+## Reviewer quick start — reproducible Mainnet sample
+
+Additive post-submission reviewer aid, 7 December 2026. The existing receipt engine, public demo, video and contest form are unchanged.
+
+Run the offline regression and explicitly labeled synthetic replay from a clean checkout:
+
+```sh
+python3 -m unittest -v
+python3 review_mainnet.py --demo
+```
+
+All 67 offline tests passed (59 original and eight new). The new checks cover the sampled block and transaction request boundaries, two-request budget, rejection of v1 receipt transactions, mismatched destination/amount, and stale quotes.
+
+For a real compatibility check, start the private bounded gateway with an independently authorized CoinGecko key stored in an operator-owned mode-0600 file outside the repository. If an approved local MIDAS gateway is already running, reuse its socket and cumulative ledger rather than starting duplicate gateways with a shared key.
+
+Terminal 1:
+
+```sh
+python3 backend/run_gateway.py --authorized-key-file /path/to/private-key --state-dir /path/to/private-state --confirm-authorized
+```
+
+Terminal 2:
+
+```sh
+python3 review_mainnet.py --live --gateway-socket /path/to/private-state/gateway.sock
+```
+
+The default reviewed block is finalized Mainnet slot 478621691. The adapter requests that one block (at most 16 MB), samples one supported direct SOL transfer from its instructions, independently fetches that transaction at finalized commitment, validates it with the unmodified receipt engine and obtains at most one authenticated exact-asset quote. The sampler accepts an RPC block response with newer versions, but the inspected transaction must remain legacy or v0. The optional --slot argument selects a different finalized block; availability and supported transfers are not guaranteed. There is no automatic retry.
+
+The command prints aggregate evidence without publishing wallet addresses, raw transaction identifiers, or market prices. The recorded live run passed both RPC calls (HTTP 200), the direct-transfer check, both negative controls and current indicative EUR valuation through the authenticated private gateway. See LIVE_REVIEW.json. The separate synthetic replay is in SYNTHETIC_REVIEW.json. Data by CoinGecko API.
+
+**Scope:** the sample's expected amount and destination are derived from public instructions for this compatibility exercise, not supplied by an independent invoice. The output does not certify merchant settlement, ownership, a historical exchange rate, an executable valuation or a subscription tier. No transaction is created or signed. Judging remains pending.

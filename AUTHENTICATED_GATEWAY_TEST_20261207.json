@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "scope": "Separate authenticated price and actual Devnet transaction checks; not a combined mainnet receipt valuation",
+  "market": {
+    "status": "PASS",
+    "assets_with_valid_fresh_quotes": 2,
+    "currencies": [
+      "EUR"
+    ],
+    "scope": "market quote integration only; not a new transaction match"
+  },
+  "devnet": {
+    "utc": "2026-12-07T12:28:47.611029+00:00",
+    "source": "Official Solana getTransaction documentation examples",
+    "network": "devnet",
+    "testnet_no_monetary_value": true,
+    "tests": [
+      {
+        "signature_sha256": "a538bd04453a528e822b9465f25aa6cef22b042697a819d43a17c909095241d4",
+        "retrieved": true,
+        "slot": 423108383,
+        "native_transfer_count": 1,
+        "status": "MATCH",
+        "reason": "Finalized direct transfer and net recipient credit match the supplied details",
+        "amount_mismatch_rejected": true,
+        "eur_not_assigned": true
+      },
+      {
+        "signature_sha256": "73201050801aa00fbd5b9b88123f22d8767c20cabc0a962ff0b2fc65bf81bf19",
+        "retrieved": true,
+        "slot": 378042198,
+        "native_transfer_count": 0
+      }
+    ],
+    "public_quote_test": {
+      "validated": true,
+      "timestamp": 1796646514,
+      "access": "public_one_shot",
+      "independent_of_transaction": true
+    }
+  },
+  "mainnet_combined_verified": false,
+  "submission_modified": false,
+  "subscription_tier_independently_verified": false
+}

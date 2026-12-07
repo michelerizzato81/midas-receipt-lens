@@ -39,7 +39,7 @@ The application enforces one inspection at a time, at most six requests per minu
 
     python3 receipt.py --signature PUBLIC_SIGNATURE --destination PUBLIC_RECIPIENT --asset SOL --amount 0.5
 
-The CLI supports a separately selected devnet network (testnet tokens have no monetary value). An explicit --public-diagnostic CLI option is designed for one public-keyless price request after observing a supported mainnet transfer, without automatic retries or recurring polling. Availability and permitted use depend on the provider. It does not substitute for an authenticated live integration check. No real external call succeeded or was recorded for Receipt Lens v0.2.
+The CLI supports a separately selected devnet network (testnet tokens have no monetary value). An explicit --public-diagnostic CLI option is designed for one public-keyless price request after observing a supported mainnet transfer, without automatic retries or recurring polling. Availability and permitted use depend on the provider. It does not substitute for an authenticated live integration check. Subsequent real Devnet and authenticated market tests are documented below.
 
 ## How CoinGecko API is used
 
@@ -61,10 +61,10 @@ Sources:
 
 - 59 automated tests passed on EFESTO on 6 December 2026: native and SPL fixtures, malformed evidence, mismatches, missing quotes, local HTTP policy, consent, request limits and report identity validation.
 - All five synthetic interactive scenarios were exercised in Chrome on macOS at exact viewports of 1100 × 1300 and 390 × 844. Live mode stayed disabled, and no horizontal overflow was measured. BROWSER_TEST_SUMMARY.json contains aggregate evidence. Optional browser_test.mjs reproduces the local browser test on macOS with Node.js 24 and Chrome installed; it launches and terminates an isolated test browser and a temporary loopback demo server.
-- Live Solana transaction and live CoinGecko price tests for this project remain unverified. Network adapters are implemented and covered by synthetic tests; do not describe the mock tests as live verification.
+- The December 6 release had only synthetic adapter tests. Subsequent separate live checks on 7 December are documented below; a combined Mainnet valuation is still unverified.
 - No proof of invoice settlement, payer identity, ownership, spending authority or prevention of receipt reuse. A real merchant checkout additionally requires unique invoice reference validation, anti-replay controls, a trusted backend, and reconciliation. Do not release goods based on this prototype.
 - No historical EUR valuation, complex swaps or inner transfers, Token-2022, wrapped SOL, noncanonical USDC, or automated payments.
-- Submitted to the Long Tail Consumer Apps track on 6 December 2026. Live external API verification remains outstanding, as disclosed in the submission. Receipt of the entry does not establish eligibility, selection or a prize.
+- Submitted to the Long Tail Consumer Apps track on 6 December 2026. The original submission disclosed that live external API verification was outstanding; subsequent separate tests are described below. Receipt of the entry does not establish eligibility, selection or a prize.
 
 ## Demonstration video
 
@@ -81,3 +81,8 @@ The following four screenshots show synthetic results, not real receipts. An add
 ![USDC exact match](screenshots/scenario-1.png)
 
 ![Amount mismatch](screenshots/scenario-2.png)
+
+
+## Post-submission live verification — 7 December 2026
+
+The existing receipt engine validated a documented finalized Devnet direct native SOL transfer at slot 423108383, and rejected a wrong amount. No EUR value was assigned to testnet tokens. A separate authenticated private gateway check returned 2 valid fresh EUR quotes (SOL and canonical USDC). See AUTHENTICATED_GATEWAY_TEST_20261207.json. The combined Mainnet transfer-and-quote path remains unverified: the bounded public Mainnet block request was rejected by the RPC. The original form disclosed the earlier limitations; it has not been edited or duplicated. No invoice or actual payment was authorized or certified.

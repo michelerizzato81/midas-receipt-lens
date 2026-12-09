@@ -6,6 +6,22 @@ Receipt Lens is a consumer-facing, read-only inspector for supported public Sola
 A distinct Long Tail Consumer Apps project, independent of MIDAS Solana Observatory and Treasury Sentinel. AI-assisted implementation, built during the hackathon.
 
 
+
+## EUR Reference Lock — synthetic denomination review (9 December 2026)
+
+The new additive module fixes integer EUR cents, the exact asset, timestamped indicative EUR/token quote, token amount in atomic units, recipient and reference expiry. It uses exact rational arithmetic with ceiling rounding, not floating-point conversion. At a synthetic quote of EUR 0.94/USDC, EUR 50 corresponds to 53.191490 USDC. The rounding premium is bounded to one euro cent and less than one atomic unit's value. The validity window is at most 120 seconds after issue and at most 300 seconds after the quote.
+
+```sh
+python3 eur_reference.py --demo
+python3 -m unittest discover -v
+```
+
+[Method and limitations](README_EUR_REFERENCE.md) · [reproduced synthetic report](EUR_REFERENCE_DEMO.json).
+
+133 tests passed on 9 December (106 existing plus 27 new) from a clean public baseline checkout. All 4,096 deterministic arithmetic cases passed three independent cross-product/exact-premium checks each. Eight concurrent synthetic claims produce one binding and seven idempotent retries. The demo hash matched the earlier independent local run, and the original anti-replay audit was reproduced unchanged.
+
+The EUR reference uses a **separate synthetic ledger**. It cannot synchronize uniqueness across the two laboratory registers or establish real payment finality. Imported-unverified quotes can be previewed, not registered; the original live inspector is unchanged. CoinGecko market data is not an executable conversion offer. No new API request, payment, real wallet, or fulfilment was performed.
+
 ## Reference Ledger — supplemental anti-replay review (9 December 2026)
 
 **[Updated 64-second demonstration on X](https://x.com/michelerizzato_/status/2130581871213920725)** — edited captures of the actual public browser demonstrations and reproducible synthetic audit results. Earlier live evidence is identified separately; not a continuous screen recording or a new live test. The local Full HD source video was decoded in full before upload.

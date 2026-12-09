@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": true,
+      "payment_certified": false,
+      "status": "BOUND_SYNTHETIC"
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": false,
+      "payment_certified": false,
+      "status": "ALREADY_BOUND"
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": false,
+      "payment_certified": false,
+      "status": "TRANSACTION_ALREADY_BOUND"
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": true,
+      "payment_certified": false,
+      "status": "BOUND_SYNTHETIC"
+    }
+  ],
+  "mode": "synthetic",
+  "quotes": [
+    {
+      "amount_raw": "500000000",
+      "asset": "SOL",
+      "eur_cents": 5000,
+      "eur_per_unit": "100",
+      "expires_at": 1120,
+      "premium_eur_exact": "0"
+    },
+    {
+      "amount_raw": "53191490",
+      "asset": "USDC",
+      "eur_cents": 5000,
+      "eur_per_unit": "0.94",
+      "expires_at": 1120,
+      "premium_eur_exact": "3/5000000"
+    }
+  ],
+  "scope": "Synthetic fixture only; no payment, live quote or transaction."
+}

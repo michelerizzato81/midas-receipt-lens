@@ -8,6 +8,8 @@ A distinct Long Tail Consumer Apps project, independent of MIDAS Solana Observat
 
 ## Reference Ledger — supplemental anti-replay review (9 December 2026)
 
+**[Updated 64-second demonstration on X](https://x.com/michelerizzato_/status/2130581871213920725)** — edited captures of the actual public browser demonstrations and reproducible synthetic audit results. Earlier live evidence is identified separately; not a continuous screen recording or a new live test. The local Full HD source video was decoded in full before upload.
+
 This additive offline laboratory binds immutable reference terms (asset, amount, destination, synthetic network, validity window and, for USDC, recipient token authority) to a SHA-256 reference carried in exactly one supported Memo instruction. The original receipt inspector and live path remain unchanged.
 
 A private persistent SQLite register enforces at most one synthetic transaction per reference and one reference per network/signature. Exact retries are idempotent, changed evidence conflicts, and competing concurrent claims cannot create a duplicate association within the same ledger. A reproduced limitation of the original inspector is that repeated independent inspections of the same receipt both return MATCH; that is not payment certification.

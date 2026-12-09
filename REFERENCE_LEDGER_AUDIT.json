@@ -1,0 +1,33 @@
+{
+  "assertions": 17500,
+  "depth": 4,
+  "events": [
+    "AX",
+    "AY",
+    "BX",
+    "BY",
+    "BAD"
+  ],
+  "limitations": [
+    "Bounded synthetic model, not exhaustive over all transactions.",
+    "Competing same-signature payloads are artificial malformed/replayed evidence, not valid signed transactions.",
+    "No live RPC, provenance or finality verification, wallet, signing, payment or fulfilment."
+  ],
+  "method": "Exhaustive bounded event sequences; independent reference/signature bijection oracle; database reopened before every transition.",
+  "mode": "synthetic",
+  "outcomes": {
+    "ALREADY_BOUND": 404,
+    "BOUND_SYNTHETIC": 908,
+    "REFERENCE_ALREADY_BOUND": 606,
+    "REFERENCE_MISMATCH": 298,
+    "TRANSACTION_ALREADY_BOUND": 284
+  },
+  "sequences": 625,
+  "source_sha256": {
+    "audit_reference_ledger.py": "0276bb3630d1eda61202ba757d2eb0b9186799b4641182692b797ddd54114b71",
+    "receipt.py": "da185c41f6652ba7aeb823ae56105ee5b38f6b5a7bb30e64b49f96f91f13926e",
+    "reference_ledger.py": "4ae8f76b85cbb2303ecab71c27c0aa86c3c439b6b0754a1e0d9b7fdc31b0d06a",
+    "test_reference_ledger.py": "82f586f441dd6d0408850b6e3183568bfe21a491759b188fac5d74afde74b637"
+  },
+  "transitions": 2500
+}

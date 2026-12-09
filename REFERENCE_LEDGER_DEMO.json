@@ -1,0 +1,83 @@
+{
+  "cases": [
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": true,
+      "payment_certified": false,
+      "scenario": "Valid reference A",
+      "status": "BOUND_SYNTHETIC",
+      "stored_bindings": 1
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": false,
+      "payment_certified": false,
+      "scenario": "Exact repeat of A",
+      "status": "ALREADY_BOUND",
+      "stored_bindings": 1
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": false,
+      "payment_certified": false,
+      "scenario": "Reuse A transaction for B",
+      "status": "TRANSACTION_ALREADY_BOUND",
+      "stored_bindings": 1
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": false,
+      "payment_certified": false,
+      "scenario": "Incorrect reference memo",
+      "status": "REFERENCE_MISMATCH",
+      "stored_bindings": 1
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": true,
+      "payment_certified": false,
+      "scenario": "Independent reference B",
+      "status": "BOUND_SYNTHETIC",
+      "stored_bindings": 2
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": false,
+      "payment_certified": false,
+      "scenario": "Altered evidence for bound signature",
+      "status": "EVIDENCE_CONFLICT",
+      "stored_bindings": 2
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": true,
+      "payment_certified": false,
+      "scenario": "Canonical USDC reference C",
+      "status": "BOUND_SYNTHETIC",
+      "stored_bindings": 3
+    },
+    {
+      "fulfilment_authorized": false,
+      "mode": "synthetic",
+      "new_binding": false,
+      "payment_certified": false,
+      "scenario": "Expired reference D",
+      "status": "REFERENCE_NOT_ACTIVE",
+      "stored_bindings": 3
+    }
+  ],
+  "counts": {
+    "bindings": 3,
+    "references": 4
+  },
+  "fulfilment_authorized": false,
+  "mode": "synthetic",
+  "payment_certified": false
+}

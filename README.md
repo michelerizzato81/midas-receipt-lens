@@ -5,6 +5,26 @@ Receipt Lens is a consumer-facing, read-only inspector for supported public Sola
 
 A distinct Long Tail Consumer Apps project, independent of MIDAS Solana Observatory and Treasury Sentinel. AI-assisted implementation, built during the hackathon.
 
+
+## Reference Ledger — supplemental anti-replay review (9 December 2026)
+
+This additive offline laboratory binds immutable reference terms (asset, amount, destination, synthetic network, validity window and, for USDC, recipient token authority) to a SHA-256 reference carried in exactly one supported Memo instruction. The original receipt inspector and live path remain unchanged.
+
+A private persistent SQLite register enforces at most one synthetic transaction per reference and one reference per network/signature. Exact retries are idempotent, changed evidence conflicts, and competing concurrent claims cannot create a duplicate association within the same ledger. A reproduced limitation of the original inspector is that repeated independent inspections of the same receipt both return MATCH; that is not payment certification.
+
+- [Synthetic reference-ledger demonstration](https://michelerizzato81.github.io/midas-receipt-lens/docs/reference-ledger.html)
+- [Method, integration scope and limitations](REFERENCE_LEDGER_REVIEW.md)
+- [Independent bounded audit](REFERENCE_LEDGER_AUDIT.json) · [eight-case demonstration report](REFERENCE_LEDGER_DEMO.json)
+
+```sh
+python3 -m unittest discover -v
+python3 review_reference_ledger.py
+python3 audit_reference_ledger.py
+```
+
+Recorded on 9 December: 106 tests passed (67 original and 39 supplemental). A separate bounded oracle checked 625 four-event sequences, 2,500 transitions and 17,500 assertions, reopening the SQLite database before each transition. Reports were reproduced byte for byte. Concurrent tests use eight claimants and verify that at most one association is created. All new evidence is synthetic; competing same-signature payloads are deliberately artificial malformed or replayed evidence, not valid signed transactions. No live RPC, wallet, signing, payment, financial API, or fulfilment was performed. The laboratory rejects explicitly live/imported evidence and cannot establish blockchain provenance or finality. Earlier live transfer-inspection evidence remains separate.
+
+
 ## Public demonstration
 
 - [Interactive synthetic demo](https://michelerizzato81.github.io/midas-receipt-lens/docs/)
